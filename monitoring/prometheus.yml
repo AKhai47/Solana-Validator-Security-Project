@@ -1,0 +1,21 @@
+global:
+  scrape_interval: 15s # By default, scrape targets every 15 seconds.
+
+scrape_configs:
+  # Scrape Prometheus itself
+  - job_name: 'prometheus'
+    static_configs:
+      - targets: ['localhost:9090']
+
+  # Scrape the validator's node_exporter
+  # This assumes node_exporter is installed and running on the host machine.
+  - job_name: 'solana-validator-node'
+    static_configs:
+      # NOTE: 'host.docker.internal' allows the Docker container to reach the host.
+      # If your validator is on a different machine, replace this with its IP address.
+      - targets: ['host.docker.internal:9100']
+
+  # Scrape the validator's own metrics endpoint
+  - job_name: 'solana-validator-process'
+    static_configs:
+      - targets: ['host.docker.internal:9101']

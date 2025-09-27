@@ -1,0 +1,131 @@
+
+{
+  "__inputs": [],
+  "__requires": [
+    {
+      "type": "grafana",
+      "id": "grafana",
+      "name": "Grafana",
+      "version": "9.5.2"
+    },
+    {
+      "type": "datasource",
+      "id": "prometheus",
+      "name": "Prometheus",
+      "version": "1.0.0"
+    }
+  ],
+  "annotations": {
+    "list": [
+      {
+        "builtIn": 1,
+        "datasource": {
+          "type": "grafana",
+          "uid": "-- Grafana --"
+        },
+        "enable": true,
+        "hide": true,
+        "iconColor": "rgba(0, 211, 255, 1)",
+        "name": "Annotations & Alerts",
+        "type": "dashboard"
+      }
+    ]
+  },
+  "editable": true,
+  "fiscalYearStartMonth": 0,
+  "graphTooltip": 0,
+  "id": null,
+  "links": [],
+  "liveNow": false,
+  "panels": [
+    {
+      "id": 1,
+      "title": "System: CPU Usage",
+      "type": "timeseries",
+      "datasource": { "type": "prometheus", "uid": null },
+      "targets": [
+        {
+          "expr": "100 - (avg by (instance) (rate(node_cpu_seconds_total{job='solana-validator-node', mode='idle'}[2m])) * 100)",
+          "legendFormat": "{{instance}} CPU Usage %"
+        }
+      ]
+    },
+    {
+      "id": 2,
+      "title": "System: Memory Usage",
+      "type": "timeseries",
+      "datasource": { "type": "prometheus", "uid": null },
+      "targets": [
+        {
+          "expr": "100 * (1 - (node_memory_MemAvailable_bytes{job='solana-validator-node'} / node_memory_MemTotal_bytes{job='solana-validator-node'}))",
+          "legendFormat": "{{instance}} Memory Usage %"
+        }
+      ],
+      "unit": "percent"
+    },
+    {
+      "id": 3,
+      "title": "System: Disk I/O",
+      "type": "timeseries",
+      "datasource": { "type": "prometheus", "uid": null },
+      "targets": [
+        {
+          "expr": "rate(node_disk_io_time_seconds_total{job='solana-validator-node'}[2m])",
+          "legendFormat": "{{device}} I/O"
+        }
+      ]
+    },
+    {
+      "id": 4,
+      "title": "Solana: Slot Lag",
+      "type": "timeseries",
+      "datasource": { "type": "prometheus", "uid": null },
+      "targets": [
+        {
+          "expr": "solana_validator_slot_distance_from_confirmed_tip{job='solana-validator-process'}",
+          "legendFormat": "Slot Lag"
+        }
+      ]
+    },
+    {
+      "id": 5,
+      "title": "Solana: Gossip Peers",
+      "type": "timeseries",
+      "datasource": { "type": "prometheus", "uid": null },
+      "targets": [
+        {
+          "expr": "solana_validator_gossip_peers{job='solana-validator-process'}",
+          "legendFormat": "Gossip Peers"
+        }
+      ]
+    },
+    {
+      "id": 6,
+      "title": "Solana: Processed Transactions (rate)",
+      "type": "timeseries",
+      "datasource": { "type": "prometheus", "uid": null },
+      "targets": [
+        {
+          "expr": "rate(solana_validator_tpu_transactions_processed_total{job='solana-validator-process'}[1m])",
+          "legendFormat": "Transactions/sec"
+        }
+      ]
+    }
+  ],
+  "schemaVersion": 37,
+  "style": "dark",
+  "tags": [],
+  "templating": {
+    "list": []
+  },
+  "time": {
+    "from": "now-1h",
+    "to": "now"
+  },
+  "timepicker": {},
+  "timezone": "",
+  "title": "Solana Validator Security Dashboard",
+  "uid": "solana-sec-dash",
+  "version": 1,
+  "weekStart": ""
+}
